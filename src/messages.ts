@@ -657,11 +657,11 @@ export const messages = {
     "Faut-il payer pour gagner en Clasificatoria ?",
     "Можно ли купить победу в Clasificatoria?",
   ],
-  "No. El cacao y el jade se ganan jugando y no se venden, ni por dinero ni a cambio de anuncios. Si algún día se vende algo para el competitivo, será solo de adorno: marcos, emblemas o colores.":
+  "No. Si algún día se vende algo para el competitivo, será solo de adorno: marcos, emblemas o colores.":
     [
-      "No. Cacao and jade are earned by playing and aren’t sold, either for money or in exchange for ads. If anything for competitive play is ever sold, it will only be decorative: frames, emblems or colours.",
-      "Non. Le cacao et le jade se gagnent en jouant et ne se vendent pas, ni contre de l’argent ni en échange de publicités. Si un jour quelque chose se vend pour le mode compétitif, ce sera uniquement décoratif : cadres, emblèmes ou couleurs.",
-      "Нет. Монеты cacao и jade зарабатываются в игре и не продаются — ни за деньги, ни за просмотр рекламы. Если когда-нибудь для соревновательного режима что-то и будут продавать, то только для красоты: рамки, эмблемы или цвета.",
+      "No. If anything for competitive play is ever sold, it will only be decorative: frames, emblems or colours.",
+      "Non. Si un jour quelque chose se vend pour le mode compétitif, ce sera uniquement décoratif : cadres, emblèmes ou couleurs.",
+      "Нет. Если когда-нибудь для соревновательного режима что-то и будут продавать, то только для красоты: рамки, эмблемы или цвета.",
     ],
   "¿De verdad funciona sin internet?": [
     "Does it really work offline?",
@@ -1132,12 +1132,6 @@ export const messages = {
     "Pierres de la Clasificatoria, de la première à la dernière",
     "Камни Clasificatoria, от первого до последнего",
   ],
-  "El cacao y el jade se ganan jugando. No se venden: aquí nadie compra su lugar.":
-    [
-      "Cacao and jade are earned by playing. They’re not for sale: nobody buys their place here.",
-      "Le cacao et le jade se gagnent en jouant. Ils ne sont pas à vendre : ici, personne n’achète sa place.",
-      "Монеты cacao и jade зарабатываются в игре. Они не продаются: здесь никто не покупает себе место.",
-    ],
   Leemos: ["Let’s read", "On lit", "Читаем"],
   "con su libro": ["with a book", "avec son livre", "с книгой"],
   Escuchamos: ["Let’s listen", "On écoute", "Слушаем"],

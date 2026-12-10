@@ -53,7 +53,7 @@ La práctica y el críptico son demostraciones locales: no crean cuenta, no env�
 - No se inventan testimonios, cifras de usuarios ni certificaciones.
 - Las voces se presentan como sintéticas.
 - Las capturas son de la beta real.
-- La promesa de que el cacao y el jade «se ganan jugando y no se venden» es pública. Cualquier cambio en la monetización debe respetarla (ver `../docs/MONETIZACION.md` y `../docs/MONETIZACION_IDEAS_2026-12.md`).
+- Cualquier cambio en la monetización debe respetar lo que prometen «La promesa» y las preguntas frecuentes (ver `../docs/MONETIZACION.md` y `../docs/MONETIZACION_IDEAS_2026-12.md`).
 
 ## Estructura
 

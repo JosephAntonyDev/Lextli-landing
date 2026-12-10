@@ -662,11 +662,11 @@ export const extraMessages = {
     "Nella Clasificatoria vince chi paga?",
     "Ist die Clasificatoria Pay-to-Win?",
   ],
-  "No. El cacao y el jade se ganan jugando y no se venden, ni por dinero ni a cambio de anuncios. Si algún día se vende algo para el competitivo, será solo de adorno: marcos, emblemas o colores.":
+  "No. Si algún día se vende algo para el competitivo, será solo de adorno: marcos, emblemas o colores.":
     [
-      "Não. O cacao e o jade se ganham jogando e não estão à venda, nem por dinheiro nem em troca de anúncios. Se um dia algo for vendido para o modo competitivo, será só enfeite: molduras, emblemas ou cores.",
-      "No. Il cacao e il jade si guadagnano giocando e non si vendono, né per soldi né in cambio di pubblicità. Se un giorno si venderà qualcosa per la modalità competitiva, sarà solo decorativo: cornici, emblemi o colori.",
-      "Nein. Cacao und Jade verdienst du dir beim Spielen; sie werden nicht verkauft, weder für Geld noch gegen Werbung. Falls es eines Tages etwas für den Wettbewerbsmodus zu kaufen gibt, dann nur zur Zierde: Rahmen, Embleme oder Farben.",
+      "Não. Se um dia algo for vendido para o modo competitivo, será só enfeite: molduras, emblemas ou cores.",
+      "No. Se un giorno si venderà qualcosa per la modalità competitiva, sarà solo decorativo: cornici, emblemi o colori.",
+      "Nein. Falls es eines Tages etwas für den Wettbewerbsmodus zu kaufen gibt, dann nur zur Zierde: Rahmen, Embleme oder Farben.",
     ],
   "¿De verdad funciona sin internet?": [
     "Funciona mesmo sem internet?",
@@ -1141,12 +1141,6 @@ export const extraMessages = {
     "Pietre della Clasificatoria, dalla prima all’ultima",
     "Steine der Clasificatoria, vom ersten bis zum letzten",
   ],
-  "El cacao y el jade se ganan jugando. No se venden: aquí nadie compra su lugar.":
-    [
-      "O cacao e o jade se ganham jogando. Não estão à venda: aqui ninguém compra o próprio lugar.",
-      "Il cacao e il jade si guadagnano giocando. Non si vendono: qui nessuno compra il proprio posto.",
-      "Cacao und Jade verdienst du dir beim Spielen. Sie werden nicht verkauft: Hier kauft sich niemand seinen Platz.",
-    ],
   Leemos: ["Vamos ler", "Leggiamo", "Lesen"],
   "con su libro": ["com seu livro", "con il suo libro", "mit ihrem Buch"],
   Escuchamos: ["Vamos ouvir", "Ascoltiamo", "Zuhören"],

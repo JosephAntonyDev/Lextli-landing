@@ -1398,24 +1398,6 @@ p {
   aspect-ratio: 1;
   object-fit: contain;
 }
-.league-note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 22px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--card);
-  color: var(--ink) !important;
-  font-size: 15px !important;
-}
-.league-note img {
-  flex: none;
-}
-.league-note span {
-  margin-left: 4px;
-}
-
 /* ---------- Cast ---------- */
 .cast-section {
   padding-block: var(--section);

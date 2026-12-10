@@ -215,27 +215,6 @@ export function Games() {
                   </li>
                 ))}
               </ol>
-              <p className="league-note">
-                <img
-                  src="/league/coin-cacao.webp"
-                  alt=""
-                  width="28"
-                  height="28"
-                  loading="lazy"
-                />
-                <img
-                  src="/league/coin-jade.webp"
-                  alt=""
-                  width="28"
-                  height="28"
-                  loading="lazy"
-                />
-                <span>
-                  {t(
-                    "El cacao y el jade se ganan jugando. No se venden: aquí nadie compra su lugar.",
-                  )}
-                </span>
-              </p>
             </div>
           </article>
         </div>

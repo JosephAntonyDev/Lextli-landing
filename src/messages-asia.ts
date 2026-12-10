@@ -1032,13 +1032,13 @@ export const asiaMessages = {
     "Apakah Clasificatoria itu bayar untuk menang?",
     "តើ Clasificatoria ជាការបង់ប្រាក់ដើម្បីឈ្នះឬ?",
   ],
-  "No. El cacao y el jade se ganan jugando y no se venden, ni por dinero ni a cambio de anuncios. Si algún día se vende algo para el competitivo, será solo de adorno: marcos, emblemas o colores.":
+  "No. Si algún día se vende algo para el competitivo, será solo de adorno: marcos, emblemas o colores.":
     [
-      "いいえ。カカオとヒスイはプレイで手に入れるもので、お金でも広告と引き換えでも販売しません。いつか対戦向けに何かを販売するとしても、フレーム、エンブレム、カラーなどの飾りだけです。",
-      "아니요. 카카오와 비취는 플레이로 얻으며, 돈으로도 광고 시청으로도 팔지 않아요. 언젠가 경쟁 모드용으로 무언가를 판다면, 프레임, 엠블럼, 색상 같은 장식뿐이에요.",
-      "不是。cacao 币和 jade 币靠玩来赚取，不出售，既不能用钱买，也不能看广告换。如果将来为竞技模式出售什么，也只会是装饰：头像框、徽章或颜色。",
-      "Tidak. Koin cacao dan jade didapat dengan bermain dan tidak dijual, baik dengan uang maupun ditukar iklan. Kalau suatu hari ada yang dijual untuk mode kompetitif, itu hanya hiasan: bingkai, emblem, atau warna.",
-      "ទេ។ កាក់ cacao និង jade ទទួលបានតាមរយៈការលេង ហើយមិនលក់ទេ ទាំងដោយលុយ ឬដោយដូរនឹងការមើលពាណិជ្ជកម្ម។ បើថ្ងៃណាមួយមានលក់អ្វីសម្រាប់ការប្រកួត វានឹងគ្រាន់តែជាគ្រឿងលម្អ៖ ស៊ុម និមិត្តសញ្ញា ឬពណ៌។",
+      "いいえ。いつか対戦向けに何かを販売するとしても、フレーム、エンブレム、カラーなどの飾りだけです。",
+      "아니요. 언젠가 경쟁 모드용으로 무언가를 판다면, 프레임, 엠블럼, 색상 같은 장식뿐이에요.",
+      "不是。如果将来为竞技模式出售什么，也只会是装饰：头像框、徽章或颜色。",
+      "Tidak. Kalau suatu hari ada yang dijual untuk mode kompetitif, itu hanya hiasan: bingkai, emblem, atau warna.",
+      "ទេ។ បើថ្ងៃណាមួយមានលក់អ្វីសម្រាប់ការប្រកួត វានឹងគ្រាន់តែជាគ្រឿងលម្អ៖ ស៊ុម និមិត្តសញ្ញា ឬពណ៌។",
     ],
   "¿De verdad funciona sin internet?": [
     "本当にオフラインで使える？",
@@ -1759,14 +1759,6 @@ export const asiaMessages = {
     "Batu Clasificatoria, dari pertama hingga terakhir",
     "ថ្មរបស់ Clasificatoria ពីទីមួយដល់ចុងក្រោយ",
   ],
-  "El cacao y el jade se ganan jugando. No se venden: aquí nadie compra su lugar.":
-    [
-      "カカオとヒスイはプレイで手に入れるもの。販売はしません。ここでは誰も順位を買えません。",
-      "카카오와 비취는 플레이로 얻어요. 팔지 않아요. 여기서는 아무도 자리를 살 수 없어요.",
-      "cacao 币和 jade 币靠玩来赚取。不出售：在这里，谁也买不到名次。",
-      "Koin cacao dan jade didapat dengan bermain. Tidak dijual: di sini tak ada yang bisa membeli posisinya.",
-      "កាក់ cacao និង jade ទទួលបានតាមរយៈការលេង។ មិនលក់ទេ៖ នៅទីនេះ គ្មាននរណាអាចទិញចំណាត់ថ្នាក់បានទេ។",
-    ],
   Leemos: ["読もう", "읽기", "一起读书", "Membaca", "អាន"],
   "con su libro": [
     "本と一緒",

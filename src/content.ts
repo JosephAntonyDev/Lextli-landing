@@ -385,7 +385,7 @@ export const faqs = [
   [
     m("¿La Clasificatoria es pagar para ganar?"),
     m(
-      "No. El cacao y el jade se ganan jugando y no se venden, ni por dinero ni a cambio de anuncios. Si algún día se vende algo para el competitivo, será solo de adorno: marcos, emblemas o colores.",
+      "No. Si algún día se vende algo para el competitivo, será solo de adorno: marcos, emblemas o colores.",
     ),
   ],
   [
