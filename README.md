@@ -1,6 +1,8 @@
 # Lextli · Landing
 
-Primera versión de la landing, 5 de noviembre de 2026. React + TypeScript + Vite, con la identidad **Brote** del kit de Lextli.
+- **Primera versión:** 5 de noviembre de 2026.
+- **Rediseño completo:** 10 de diciembre de 2026.
+- **Tecnología:** React + TypeScript + Vite, con la identidad **Brote** del kit de Lextli.
 
 ## Ejecutar
 
@@ -19,76 +21,163 @@ npm run build
 npm run preview
 ```
 
-El resultado publicable está en `dist/`: no requiere servidor de aplicación, base de datos, Firebase ni secretos. Puede alojarse como sitio estático; la configuración de la revisión privada de Sites está en `.openai/hosting.json`.
+El resultado publicable está en `dist/`. No requiere servidor de aplicación, base de datos, Firebase ni secretos, y puede alojarse como sitio estático. La configuración de la revisión privada de Sites está en `.openai/hosting.json`.
 
-**Publicación pendiente:** el sitio de revisión se registró, pero no se subió código ni se desplegó. La revisión automática rechazó la transferencia externa hasta contar con autorización explícita para ese destino. El identificador del manifiesto no demuestra que el sitio esté publicado.
+**Publicación pendiente:** el sitio de revisión se registró, pero aún no se ha subido código ni desplegado. La revisión automática rechazó la transferencia externa hasta contar con autorización explícita para ese destino. Que el manifiesto tenga un identificador no significa que el sitio esté publicado.
 
-## Experiencia
+## Propuesta y recorrido
 
-- Portada con carta de lotería, Loti y respuesta sutil al puntero en escritorio.
-- Historia del método: descubrir, recordar y continuar una actividad pendiente.
-- Práctica de tres palabras con errores recuperables, corrección, final y reinicio.
-- Lectura de frases mediante la voz del navegador, con alternativa textual si no está disponible. Esa voz puede depender del sistema y de la conexión; no es el audio de la app.
-- Capturas reales de la beta en un selector accesible con teclado.
-- Loti con libro, audífonos o cempasúchil seleccionables.
-- Preguntas frecuentes, promesa de aprendizaje gratuito y modal con estado de la beta.
-- Cabecera persistente en escritorio y móvil, con menú e idioma accesibles al desplazarse. Las anclas respetan la altura de la cabecera y el área segura del dispositivo.
-- Botones «Próximamente en Google Play» en portada y cierre: abren la modal existente de beta, sin enlazar a una descarga inexistente. Texto traducido a los doce idiomas.
-- Foco visible, diálogo nativo y control de animaciones.
-- Botón flotante «Volver arriba» al dejar atrás la portada, con etiquetas en los doce idiomas. Desplazamiento suave nativo, detección con `IntersectionObserver` sin listeners continuos de scroll y foco devuelto al enlace de inicio. Respeta movimiento reducido y la pausa manual; conserva espacio en el pie y los márgenes seguros de móvil.
+**«Inglés gratis. De verdad.»** La página explica qué hace Lextli, deja probarlo y promete en público lo que nunca se cobrará. Cada sección responde una duda:
 
-La práctica es una demostración local: no crea cuenta, no envía respuestas y no modifica progreso de la app. No hay formulario, analítica, cookies añadidas por la landing ni lista de espera. La infraestructura de hosting puede gestionar su propia autenticación y registros.
+| Sección                       | Qué responde                                                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Portada                       | Qué es: inglés gratis, sin vidas ni muros de pago. Abanico de cartas de lotería con Loti, cifras reales del contenido y botón de beta. |
+| Lo que no vas a encontrar     | Vidas, energía, anuncios para seguir y muros de pago, tachados.                                                                        |
+| Todo Lextli cabe en una tabla | 16 cartas originales sobre lo que la app ya hace. Al marcar una línea, «¡Lotería!».                                                    |
+| Método                        | Aprender, recordar (FSRS-6, con gráfica de memoria) y usar. Pestañas con capturas reales de la beta.                                   |
+| Prueba                        | Tres palabras con voz del navegador, errores que se pueden corregir y reinicio.                                                        |
+| Juegos                        | Rueda de trivia, Crípticos (con un críptico de muestra que se puede resolver), Enigmas y Clasificatoria con sus seis piedras.          |
+| Elenco                        | Loti y sus cinco amigos, con saludo en audio y accesorios de Loti.                                                                     |
+| La promesa                    | Ticket de $0 por aprender, lo que nunca se vende y cómo se piensa sostener Lextli.                                                     |
+| Hoja de ruta                  | Lo que viene, sin fechas inventadas.                                                                                                   |
+| Preguntas                     | Incluye «¿Loti es una IA?» y cómo se sostendrá Lextli si aprender es gratis.                                                           |
+| Cierre                        | Llamada a la beta y botón «Próximamente en Google Play», que abre el estado de la beta y no enlaza a una descarga que aún no existe.   |
 
-## Marca y mantenimiento
+La cabecera es fija y tiene menú móvil, selector de idioma y botón «Volver arriba». Hay control de animaciones en el pie y un diálogo nativo con el estado de la beta.
 
-`src/brand.css` copia los tokens de `../Lextli_Kit/public/assets/brote/tokens.css`: terracota, semilla, lino, hoja y cacao. `src/styles.css` contiene la composición y los colores secundarios de las ilustraciones.
+La práctica y el críptico son demostraciones locales: no crean cuenta, no envían respuestas ni modifican el progreso de la app. No hay formulario, analítica, cookies propias ni lista de espera. La infraestructura de hosting puede gestionar su propia autenticación y registros.
 
-`public/brand` contiene el logotipo del kit; `public/loti` conserva los SVG del personaje y versiones `-still.svg` sin animación. La ilustración de preguntas frecuentes y su variante estática están en `src/assets/loti`: se importan en el paquete para evitar una petición tardía o una ruta pública rota al hacer scroll. En móvil tienen su propio espacio debajo del título. `public/fonts` incluye Fraunces y DM Sans locales con sus licencias OFL. `public/app` conserva capturas de la beta del kit: actualizarlas cuando cambie significativamente el producto.
+**Reglas de contenido:**
 
-Excepción documentada: la postura `accessory-book` corrige las patas delanteras duplicadas del SVG exportado. `node scripts/fix-loti-book.mjs` aplica una corrección reproducible desde el kit y genera también la variante estática. Conserva dos patas traseras y dos brazos levantados que sujetan el libro. La corrección está en la landing; el rig Flutter y las exportaciones originales del kit permanecen pendientes de unificación.
+- No se presenta como disponible la conversación con IA.
+- No se inventan testimonios, cifras de usuarios ni certificaciones.
+- Las voces se presentan como sintéticas.
+- Las capturas son de la beta real.
+- La promesa de que el cacao y el jade «se ganan jugando y no se venden» es pública. Cualquier cambio en la monetización debe respetarla (ver `../docs/MONETIZACION.md` y `../docs/MONETIZACION_IDEAS_2026-12.md`).
 
-`src/hero-art.css` concentra la composición de la carta. El sello usa dos líneas sin saltos internos y un corazón centrado, con tamaños adaptados a móvil. La ficha de vocabulario y el sello ocupan una fila propia debajo; no se posicionan encima del título. El saludo y la flecha comparten las coordenadas de la ilustración para conservar su posición al redimensionar. La inclinación del puntero agrupa escrituras con `requestAnimationFrame` y limita el recorrido a ±1.5°.
+## Estructura
 
-La preferencia de movimiento reducido del sistema desactiva animaciones. El botón del pie también cambia los SVG por versiones estáticas: pausar solo CSS del documento no detendría las animaciones internas de una imagen SVG.
+**Código (`src/`):**
+
+| Archivo o carpeta | Contenido                                                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `App.tsx`         | Cabecera, banda «Lo que no vas a encontrar», preguntas, cierre, pie y diálogo.                                                                               |
+| `sections/`       | Una sección por archivo: `Hero`, `Board`, `Method`, `Demo`, `Games`, `Cast` y `Pledge` (promesa y hoja de ruta).                                             |
+| `content.ts`      | Datos: cartas, pestañas del método, juegos, elenco y preguntas. Los textos van envueltos en `m("…")` para que la extracción de claves los encuentre.         |
+| `ui.tsx`          | Piezas compartidas: etiqueta de carta, imagen de Loti, botón de Google Play y reproductor de voces (un solo `Audio`, así una voz nueva detiene la anterior). |
+| `art.tsx`         | Ilustraciones SVG en código: gráfica de memoria, ruleta, tarjetas, etc.                                                                                      |
+| `styles.css`      | Composición completa. `brand.css` copia los tokens de `../Lextli_Kit/public/assets/brote/tokens.css`.                                                        |
+
+**Recursos (`public/`):**
+
+| Carpeta                | Contenido                                                                                                       |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `public/app`           | Siete capturas WebP de la beta: actualizarlas cuando cambie el producto.                                        |
+| `public/cast`          | Retratos del elenco.                                                                                            |
+| `public/voices`        | Saludos del elenco: el mismo audio sintético que reproduce la app, copiado de `../lextli_mobile/assets/voices`. |
+| `public/league`        | Piedras y monedas de la Clasificatoria.                                                                         |
+| `public/loti/stickers` | Estampas de Loti, cada una con su versión `-still` sin animación.                                               |
+
+**Imagen para redes (`public/og.png`, 1200 × 630, 47 KB):**
+
+- Se generó desde la propia portada: un script oculta todo salvo el titular y el abanico, añade un marco y se captura con Edge sin interfaz.
+- La misma imagen está en el kit (`public/marketing/og-landing-1200x630.png`).
+- `index.html` la referencia con ruta relativa porque aún no hay dominio. Al tenerlo, cambiar `og:image` por la URL absoluta: algunas redes no aceptan rutas relativas.
+
+**Excepciones y detalles conocidos:**
+
+- **Postura `accessory-book`:** corrige las patas delanteras duplicadas del SVG exportado. `node scripts/fix-loti-book.mjs` regenera la corrección desde el kit, con su variante estática.
+- **Pausar animaciones:** el botón del pie también cambia los SVG por sus versiones estáticas, porque pausar el CSS no detiene las animaciones internas de un SVG.
+- **Movimiento reducido:** la preferencia del sistema desactiva las animaciones.
 
 ## Idiomas, audio y dispositivo
 
-- La página admite doce idiomas: español, inglés, francés, ruso, portugués, italiano, alemán, japonés, coreano, chino simplificado, indonesio y jemer (camboyano). `src/messages.ts` reúne el texto fuente y las traducciones a inglés, francés y ruso; `src/messages-extra.ts` contiene portugués, italiano y alemán; `src/messages-asia.ts` añade japonés, coreano, chino simplificado, indonesio y jemer. Ambos exigen las mismas claves mediante TypeScript. Para añadir idiomas, ampliar también `locales`, `names`, `glyphs` y `catalogs` en `src/i18n.tsx`, y completar todas las traducciones. La práctica mantiene palabras y voz en inglés; traduce instrucciones, respuestas y comentarios. Las capturas reales de la beta siguen en español y se indica en su pie.
-- Se busca el primer idioma compatible en `navigator.languages`, incluidas variantes regionales como `fr-CA`, `pt-BR`, `pt-PT` `de-AT`, `ja-JP`, `ko-KR`, `zh-Hans-CN`, `id-ID` o `km-KH`; si ninguno coincide, se usa español. La selección manual se guarda en `localStorage` con la clave `lextli.locale`; «Automático» elimina esa preferencia. Si el almacenamiento está bloqueado, el selector sigue funcionando durante la sesión. Se actualizan `html.lang`, título y metadatos; esto no crea rutas SEO multilingües prerenderizadas.
-- El selector tiene lista accesible con scroll propio, selección marcada, cierre exterior/Escape, navegación con flechas/Home/End y búsqueda por inicial. Animación CSS breve, respetando movimiento reducido y la pausa del pie. No requiere un servicio de traducción ni envía datos.
-- `src/localization.css` adapta las fuentes, interlineados y saltos de línea de japonés, coreano, chino y jemer. Utiliza fuentes del sistema con cobertura del alfabeto, sin descargar paquetes CJK grandes. Las variantes `zh-*` usan por ahora el catálogo simplificado; no hay una traducción tradicional independiente. El identificador antiguo `in-ID` también se reconoce como indonesio. Las nuevas traducciones necesitan revisión editorial por hablantes nativos antes de una campaña pública.
-- `src/useSpeech.ts` prepara el catálogo de voces, escucha `voiceschanged` y prioriza voces inglesas locales. Muestra preparación y reproducción, mantiene viva la locución, ignora cancelaciones antiguas y limpia al cambiar de palabra. Impide pulsaciones duplicadas y limita las esperas para permitir reintentar. El audio sigue dependiendo de las voces y políticas del navegador/dispositivo; la frase permanece legible si no hay voz. No se descarga audio de la app ni se utiliza IA.
-- `src/PixelPreview.tsx` combina dos renders WebP transparentes (unos 59 KB en total) con la captura real completa (`object-fit: contain`). La cámara tiene espacio reservado y la nota offline queda debajo. Es un modelo original inspirado en las proporciones de Pixel 9 Pro XL, **no CAD oficial de Google**. Se generó con Blender 5.1.2; el archivo editable, las fuentes y los pasos para regenerarlo están en `assets/device/README.md`. No se ejecuta Blender ni WebGL en el navegador.
+**Idiomas disponibles:** doce: español, inglés, francés, ruso, portugués, italiano, alemán, japonés, coreano, chino simplificado, indonesio y jemer.
+
+**Catálogos:**
+
+| Archivo                 | Idiomas                                              |
+| ----------------------- | ---------------------------------------------------- |
+| `src/messages.ts`       | Inglés, francés y ruso; también define `MessageKey`. |
+| `src/messages-extra.ts` | Portugués, italiano y alemán.                        |
+| `src/messages-asia.ts`  | Japonés, coreano, chino, indonesio y jemer.          |
+
+- **Claves:** el texto español es la clave. TypeScript y una prueba exigen que cada catálogo tenga todas las claves.
+- **Carga:** cada catálogo se descarga como un archivo aparte (código dividido). El español va en el paquete principal; los demás idiomas se piden solo si se necesitan. `main.tsx` descarga el idioma inicial antes de pintar la página, así que no aparece el español un instante. Al cambiar de idioma, la página sigue en el actual hasta que llega el nuevo. Si no hay red, se queda en el idioma que ya muestra.
+- **Añadir idiomas:** ampliar `locales`, `names`, `glyphs` y `groups` en `src/i18n.tsx`, y completar todas las traducciones.
+- **Revisión:** los textos nuevos de diciembre se tradujeron con ayuda de IA y se validaron automáticamente (claves, números, nombres propios). Necesitan revisión de hablantes nativos antes de una campaña pública.
+- **Detección:** se usa el primer idioma compatible de `navigator.languages`, incluidas variantes como `pt-BR`, `zh-Hans-CN` o `in-ID`; si ninguno coincide, se usa español. La selección manual se guarda en `localStorage` (`lextli.locale`), y «Automático» la borra. Se actualizan `html.lang`, el título y los metadatos, pero no hay rutas multilingües prerenderizadas.
+- **Selector:** se puede usar con teclado (flechas, Home/End, inicial), se cierra con Escape o al pulsar fuera, y no usa servicios de traducción.
+- **Tipografía:** `src/localization.css` adapta fuentes, interlineado y saltos de línea en japonés, coreano, chino y jemer, con fuentes del sistema.
+
+**Audio:**
+
+- **Práctica:** usa la voz del navegador (`src/useSpeech.ts`), así que depende del dispositivo. La frase sigue legible si no hay voz.
+- **Elenco:** los saludos son archivos MP3 de la app. Ninguno usa IA en el navegador.
+
+**Teléfono:** `src/PixelPreview.tsx` monta la captura en un modelo original inspirado en las proporciones del Pixel 9 Pro XL. **No es CAD oficial de Google.** Se hizo con Blender 5.1.2; las fuentes están en `assets/device/README.md`.
 
 ## Rendimiento
 
-Sin WebGL, vídeo de fondo ni librería de animaciones. Transiciones CSS de opacidad y transformación, `IntersectionObserver` para las entradas, fuentes WOFF2 locales y carga diferida para imágenes inferiores. La versión con doce idiomas genera aproximadamente 122 KB gzip de JavaScript y 10 KB gzip de CSS; esto no es una medición de Core Web Vitals ni una comparación de rendimiento con Duolingo.
+- **Sin dependencias pesadas:** ni WebGL, ni vídeo de fondo, ni librería de animaciones.
+- **Animaciones:** CSS de opacidad y transformación; `IntersectionObserver` para las entradas.
+- **Recursos:** fuentes WOFF2 locales y carga diferida de imágenes.
+
+**Medición del 10 de diciembre:**
+
+| Recurso                               | Peso (gzip) |
+| ------------------------------------- | ----------- |
+| JavaScript principal                  | 88 KB       |
+| CSS                                   | 10 KB       |
+| Catálogo inglés, francés y ruso       | 28 KB       |
+| Catálogo portugués, italiano y alemán | 23 KB       |
+| Catálogo asiático                     | 45 KB       |
+
+Antes de dividir los catálogos, el JavaScript principal pesaba 183 KB. Esto no es una medición de Core Web Vitals.
+
+## Accesibilidad
+
+**Auditoría WCAG 2.1 AA del 10 de diciembre:**
+
+- **Contraste:** todos los textos alcanzan el mínimo.
+- **Imágenes:** todas tienen `alt`; las decorativas, vacío.
+- **Formularios y controles:** todos tienen nombre o etiqueta.
+- **Títulos:** un único H1, sin saltos de nivel.
+- **Navegación:** regiones con nombre y enlace para saltar al contenido.
+- **Objetivos táctiles:** de 24 px o más.
+- **Diálogo:** nativo; se cierra con Escape y devuelve el foco.
+- **Animaciones:** se pueden pausar.
+- **Ancho mínimo:** a 320 px no hay desplazamiento horizontal.
+
+**Corregido en la auditoría:** el anillo de foco terracota no se veía sobre la tabla ni sobre la franja de cierre, que también son terracota. Ahí ahora es crema.
+
+**Pendiente:** probar con lectores de pantalla reales (NVDA, TalkBack, VoiceOver) y en teléfonos físicos.
 
 ## Antes del lanzamiento público
 
-1. Sustituir el aviso de beta por el enlace real y aprobado de Google Play cuando exista. No hay enlaces de descarga inventados.
-2. Configurar el dominio definitivo, URL canónica, imagen Open Graph y sitemap para ese dominio.
-3. Añadir la política de privacidad y contacto definitivo si se incorporan formularios, analítica o servicios que recojan datos.
-4. Verificar en teléfonos físicos Android/iOS: anchuras pequeñas, texto ampliado, lector de pantalla, voz y movimiento reducido.
-5. Si se añade lista de espera, implementar envío real, consentimiento, validación y errores; no simular registros exitosos.
+1. Sustituir el aviso de beta por el enlace real y aprobado de Google Play cuando exista.
+2. Configurar el dominio definitivo, la URL canónica, `og:image` absoluta y el sitemap.
+3. Añadir la política de privacidad y el contacto definitivo si se incorporan formularios, analítica o servicios que recojan datos.
+4. Revisar las traducciones nuevas con hablantes nativos.
+5. Si se añade una lista de espera, implementar envío real, consentimiento, validación y errores; no simular registros.
 
-La conversación con IA no se presenta como disponible. No se inventan testimonios, cifras de usuarios ni certificaciones.
+## Verificación del rediseño (10 de diciembre de 2026)
 
-## Verificación de esta entrega
-
-- TypeScript y compilación de producción con `npm run build`.
-- Veintitrés pruebas aprobadas con Vitest/Testing Library (`npm run test -- --maxWorkers=1 --testTimeout=20000`; margen ampliado por lentitud del entorno): flujos de práctica, selector y persistencia; detección regional; catálogos completos; práctica en portugués, italiano, alemán, japonés, coreano, chino, indonesio y jemer; SVG de preguntas integrado y variante estática; ciclo de audio (voces tardías, callbacks antiguos, reintento y esperas acotadas).
-- Los cuatro idiomas iniciales y portugués, italiano y alemán revisados en navegador a 320, 390, 768 y 1280 px sin desbordamiento horizontal. Sello y Loti de preguntas comprobados en móvil; la ilustración carga también al pausar las animaciones. Selector comprobado hasta la última opción con scroll independiente de la página.
-- Revisión posterior a las correcciones: portada inspeccionada en navegador, sin desbordamiento horizontal a 320, 360, 390, 620, 622, 768, 1024, 1280 y 1920 px. Carta dentro del ancho visible y ficha separada por al menos 23 px en las medidas comprobadas; saludo y flecha escalan junto con la escena.
-- Menú móvil, selección de accesorios, práctica completa con error/reintento/reinicio, cierre de modal con Escape y pausa de SVG verificados también en navegador.
-- Las órbitas decorativas se recortan dentro de su propio lienzo; no se oculta el desbordamiento de toda la página para disimular errores.
-- Japonés, coreano, chino simplificado, indonesio y jemer: compilación verificada; revisión visual pendiente porque se interrumpió la conexión con el navegador durante esta ampliación.
-- Falta la prueba en teléfonos físicos y lectores de pantalla. Las medidas de escritorio emulado no sustituyen esas comprobaciones.
+- **TypeScript y build:** `npm run build` (TypeScript y compilación de producción) sin avisos.
+- **Pruebas:** 25 pruebas de Vitest y Testing Library (`npm run test -- --maxWorkers=1 --testTimeout=20000`):
+  - práctica, tabla de lotería, críptico, menú, pestañas y diálogo;
+  - selector, persistencia y detección regional de idioma;
+  - catálogos completos;
+  - práctica en ocho idiomas;
+  - ciclo de audio.
+- **Revisión visual:**
+  - Capturas con Edge sin interfaz a 390, 768, 1024 y 1440 px.
+  - Sin desbordamiento horizontal a 320 px.
+  - Alemán, coreano, japonés, jemer y ruso revisados en las secciones con más texto.
 
 ## Referencias
 
 - [Documentación de Vite](https://vite.dev/guide/).
 - [Carga de voces y evento voiceschanged](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis/voiceschanged_event).
 - [Preferencia de movimiento reducido](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
-- [Duolingo](https://www.duolingo.com/), referencia de categoría; no se afirma superioridad medida.
-- Kit y estado del producto: `../Lextli_Kit/README.md` y `../README.md`.
+- Kit, estado del producto y monetización: `../Lextli_Kit/README.md`, `../README.md` y `../docs/MONETIZACION*.md`.

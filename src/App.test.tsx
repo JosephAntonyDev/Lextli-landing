@@ -1,10 +1,28 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
-import { browserLocale, catalogs } from "./i18n";
+import { browserLocale, catalogs, loadCatalog, locales } from "./i18n";
 import { messages } from "./messages";
+
+// The page fetches each catalog on demand; load them all once so every test
+// renders its language on the first paint, as main.tsx does in the browser.
+beforeAll(() => Promise.all(locales.map(loadCatalog)));
 
 beforeEach(() => {
   localStorage.clear();
@@ -36,6 +54,11 @@ beforeEach(() => {
     this.removeAttribute("open");
   };
 });
+const demo = () =>
+  within(
+    screen.getByRole("region", { name: "Tu primera palabra está a un clic." }),
+  );
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -62,6 +85,9 @@ describe("Landing de Lextli", () => {
   });
 
   it("mantiene todos los catálogos completos y sin traducciones vacías", () => {
+    expect(Object.keys(catalogs).sort()).toEqual(
+      locales.filter((locale) => locale !== "es").sort(),
+    );
     for (const catalog of Object.values(catalogs)) {
       expect(Object.keys(catalog).sort()).toEqual(Object.keys(messages).sort());
       expect(
@@ -159,14 +185,14 @@ describe("Landing de Lextli", () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole("button", { name: "B olvidar" }));
-    expect(screen.getByRole("status").textContent).toContain(
+    expect(demo().getByRole("status").textContent).toContain(
       "Prueba otra opción",
     );
     expect(
       screen.queryByRole("button", { name: "Siguiente palabra" }),
     ).toBeNull();
     await user.click(screen.getByRole("button", { name: "A crecer" }));
-    expect(screen.getByRole("status").textContent).toContain(
+    expect(demo().getByRole("status").textContent).toContain(
       "Poco a poco, crecemos",
     );
     expect(
@@ -194,10 +220,10 @@ describe("Landing de Lextli", () => {
     render(<App />);
     await userEvent.click(
       screen.getByRole("button", {
-        name: "Escuchar Little by little, we grow.",
+        name: "Escuchar: Little by little, we grow.",
       }),
     );
-    expect(screen.getByRole("status").textContent).toContain(
+    expect(demo().getByRole("status").textContent).toContain(
       "Puedes leer la frase",
     );
     expect(screen.getByText("Little by little, we grow.")).toBeTruthy();
@@ -236,7 +262,11 @@ describe("Landing de Lextli", () => {
         .getAttribute("aria-expanded"),
     ).toBe("false");
     await user.click(screen.getByRole("button", { name: "Abrir menú" }));
-    await user.click(screen.getByRole("link", { name: "Conoce a Loti" }));
+    await user.click(
+      within(
+        screen.getByRole("navigation", { name: "Navegación principal" }),
+      ).getByRole("link", { name: "Elenco" }),
+    );
     expect(
       screen
         .getByRole("button", { name: "Abrir menú" })
@@ -262,7 +292,7 @@ describe("Landing de Lextli", () => {
     await user.keyboard("{End}");
     expect(
       screen
-        .getByRole("tab", { name: "Tu colección" })
+        .getByRole("tab", { name: "De oído" })
         .getAttribute("aria-selected"),
     ).toBe("true");
     await user.click(screen.getByRole("button", { name: "Escuchamos" }));
@@ -279,7 +309,7 @@ describe("Landing de Lextli", () => {
     expect(document.documentElement.dataset.motion).toBe("off");
     expect(
       screen
-        .getByAltText("Loti, el ajolote rosa de Lextli, lee su pequeño libro")
+        .getByAltText("Loti, la ajolota rosa de Lextli, lee su pequeño libro")
         .getAttribute("src"),
     ).toContain("-still.svg");
     unmount();
@@ -296,5 +326,57 @@ describe("Landing de Lextli", () => {
       screen.getByRole("button", { name: "Activar animaciones" }),
     ).toBeTruthy();
     expect(document.documentElement.dataset.motion).toBe("off");
+  });
+
+  it("canta lotería al llenar una línea de la tabla y permite limpiarla", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const board = within(
+      screen.getByRole("region", { name: "Todo Lextli cabe en una tabla." }),
+    );
+    const row = within(board.getByRole("group", { name: "Aprende" }));
+    const cards = ["LA PALABRA", "LA MEMORIA", "EL LIBRO", "LOS AUDÍFONOS"];
+    for (const name of cards.slice(0, 3)) {
+      await user.click(row.getByRole("button", { name }));
+    }
+    expect(
+      row
+        .getByRole("button", { name: "LA PALABRA" })
+        .getAttribute("aria-pressed"),
+    ).toBe("true");
+    expect(board.getByRole("status").textContent).toBe("");
+    await user.click(row.getByRole("button", { name: cards[3] }));
+    expect(board.getByRole("status").textContent).toContain("¡Lotería!");
+    await user.click(board.getByRole("button", { name: "Limpiar la tabla" }));
+    expect(board.getByRole("status").textContent).toBe("");
+    expect(
+      row
+        .getByRole("button", { name: "LA PALABRA" })
+        .getAttribute("aria-pressed"),
+    ).toBe("false");
+  });
+
+  it("resuelve el críptico de muestra con pista y solo con letras", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const input = screen.getByLabelText("Tu respuesta, tres letras");
+    const status = input
+      .closest("form")!
+      .querySelector<HTMLElement>("[role=status]")!;
+    await user.type(input, "d0g!");
+    expect((input as HTMLInputElement).value).toBe("dg");
+    await user.click(screen.getByRole("button", { name: "Comprobar" }));
+    expect(status.textContent).toContain("Todavía no");
+    await user.click(screen.getByRole("button", { name: "Una pista" }));
+    expect(status.textContent).toContain("«Pet» es la definición");
+    await user.clear(input);
+    await user.type(input, "cat");
+    await user.click(screen.getByRole("button", { name: "Comprobar" }));
+    expect(status.textContent).toContain("¡Eso es!");
+    expect(
+      screen
+        .getByRole("button", { name: "Comprobar" })
+        .hasAttribute("disabled"),
+    ).toBe(true);
   });
 });

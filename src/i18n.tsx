@@ -8,9 +8,6 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import { Languages, ChevronDown, Check, Globe2, Sparkles } from "lucide-react";
-import { messages } from "./messages";
-import { extraMessages } from "./messages-extra";
-import { asiaMessages } from "./messages-asia";
 
 export const locales = [
   "es",
@@ -64,19 +61,40 @@ const column = (
   Object.fromEntries(
     Object.entries(source).map(([key, values]) => [key, values[index]]),
   );
-export const catalogs: Record<Exclude<Locale, "es">, Record<string, string>> = {
-  en: column(messages, 0),
-  fr: column(messages, 1),
-  ru: column(messages, 2),
-  pt: column(extraMessages, 0),
-  it: column(extraMessages, 1),
-  de: column(extraMessages, 2),
-  ja: column(asiaMessages, 0),
-  ko: column(asiaMessages, 1),
-  zh: column(asiaMessages, 2),
-  id: column(asiaMessages, 3),
-  km: column(asiaMessages, 4),
-};
+type Translated = Exclude<Locale, "es">;
+// Spanish is the source text and ships in the bundle. Each other catalog is
+// its own chunk, fetched only when a visitor needs one of its languages.
+const groups: {
+  codes: readonly Translated[];
+  load: () => Promise<Record<string, readonly string[]>>;
+}[] = [
+  {
+    codes: ["en", "fr", "ru"],
+    load: () => import("./messages").then((module) => module.messages),
+  },
+  {
+    codes: ["pt", "it", "de"],
+    load: () =>
+      import("./messages-extra").then((module) => module.extraMessages),
+  },
+  {
+    codes: ["ja", "ko", "zh", "id", "km"],
+    load: () => import("./messages-asia").then((module) => module.asiaMessages),
+  },
+];
+export const catalogs: Partial<Record<Translated, Record<string, string>>> = {};
+const catalogReady = (locale: Locale) => locale === "es" || locale in catalogs;
+export async function loadCatalog(locale: Locale): Promise<void> {
+  if (catalogReady(locale)) return;
+  const group = groups.find((entry) =>
+    entry.codes.includes(locale as Translated),
+  );
+  if (!group) return;
+  const source = await group.load();
+  group.codes.forEach((code, index) => {
+    catalogs[code] = column(source, index);
+  });
+}
 const supported = (value: string): value is Locale =>
   locales.includes(value as Locale);
 
@@ -90,7 +108,7 @@ export function browserLocale(languages: readonly string[]): Locale {
 }
 export function translate(locale: Locale, key: string): string {
   if (locale === "es") return key;
-  return catalogs[locale][key] ?? key;
+  return catalogs[locale]?.[key] ?? key;
 }
 function storedPreference(): Preference {
   try {
@@ -99,6 +117,13 @@ function storedPreference(): Preference {
   } catch {
     return "auto";
   }
+}
+const detectLocale = () =>
+  browserLocale(navigator.languages ?? [navigator.language]);
+/** The language the first paint will use, so main.tsx can fetch it first. */
+export function initialLocale(): Locale {
+  const preference = storedPreference();
+  return preference === "auto" ? detectLocale() : preference;
 }
 const Context = createContext({
   locale: "es" as Locale,
@@ -109,23 +134,43 @@ const Context = createContext({
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [preference, setPreference] = useState<Preference>(storedPreference);
-  const [detected, setDetected] = useState(() =>
-    browserLocale(navigator.languages ?? [navigator.language]),
+  const [detected, setDetected] = useState(detectLocale);
+  const wanted = preference === "auto" ? detected : preference;
+  // While a catalog downloads, the page stays in the language it shows now.
+  const [shown, setShown] = useState<Locale>(() =>
+    catalogReady(wanted) ? wanted : "es",
   );
-  const locale = preference === "auto" ? detected : preference;
+  const locale = catalogReady(wanted) ? wanted : shown;
   const t = (key: string) => translate(locale, key);
   useEffect(() => {
-    const update = () =>
-      setDetected(browserLocale(navigator.languages ?? [navigator.language]));
+    if (catalogReady(wanted)) {
+      setShown(wanted);
+      return;
+    }
+    let current = true;
+    loadCatalog(wanted).then(
+      () => {
+        if (current) setShown(wanted);
+      },
+      () => {
+        /* Offline or blocked: keep the language already on screen. */
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [wanted]);
+  useEffect(() => {
+    const update = () => setDetected(detectLocale());
     window.addEventListener("languagechange", update);
     return () => window.removeEventListener("languagechange", update);
   }, []);
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = translate(locale, "Lextli · Tu inglés, a tu ritmo");
+    document.title = translate(locale, "Lextli · Inglés gratis, a tu ritmo");
     const description = translate(
       locale,
-      "Aprende palabras en contexto, practica a tu ritmo y conoce a Loti. Inglés también sin conexión.",
+      "Aprende inglés gratis con Lextli: palabras con ejemplos, repasos a tiempo, trivia, crípticos y práctica sin conexión. Sin vidas, sin muros de pago y sin anuncios para seguir.",
     );
     document
       .querySelector('meta[name="description"]')
